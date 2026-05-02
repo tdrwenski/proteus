@@ -235,3 +235,25 @@ See [LICENSE](LICENSE), [COPYRIGHT](COPYRIGHT), and [NOTICE](NOTICE) for details
 SPDX-License-Identifier: (Apache-2.0 WITH LLVM-exception)
 
 LLNL-CODE-2000857
+
+## Tutorial container (browser-based VSCode)
+
+This project ships a Dockerized tutorial environment with browser-based
+VSCode (openvscode-server). To run it locally:
+
+```bash
+docker pull ghcr.io/tdrwenski/proteus/tutorial:latest
+docker run -d --rm --name tut -p 3000:3000 ghcr.io/tdrwenski/proteus/tutorial:latest
+```
+
+Then open <http://localhost:3000/?folder=/home/tutorial/tutorial>
+in your browser — the `?folder=…` query param tells openvscode-server
+to open the tutorial directory immediately.
+
+CI publishes two tags:
+
+- `:latest` — head of `main`
+- `:sha-<short-commit>` — pin to a specific build (recommended for tutorial events)
+
+Tutorial exercises live under `Intro_Tutorial/lessons/`. The first lesson
+(`01_hello`) is a placeholder — replace it with your real lesson 1.

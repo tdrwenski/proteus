@@ -110,6 +110,8 @@ include(CMakePackageConfigHelpers)
 
 add_subdirectory(src)
 
+add_subdirectory(Intro_Tutorial)
+
 if(ENABLE_TESTS)
   enable_testing()
 endif()
