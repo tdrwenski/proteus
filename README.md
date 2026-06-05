@@ -250,6 +250,14 @@ Then open <http://localhost:3000/?folder=/home/tutorial/tutorial>
 in your browser — the `?folder=…` query param tells openvscode-server
 to open the tutorial directory immediately.
 
+To test tutorial changes from a branch before they are published, build the
+image from source (run from the repo root; the first build is slow):
+
+```bash
+docker build -f containers/tutorial/Dockerfile -t proteus-tutorial:local .
+docker run -d --rm --name tut -p 3000:3000 proteus-tutorial:local
+```
+
 CI publishes two tags:
 
 - `:latest` — head of `main`
